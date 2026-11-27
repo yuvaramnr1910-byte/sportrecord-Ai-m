@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 22px 14px;
+  background: #0b1421;
+  color: #f4f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: auto;
+}
+
+.brand {
+  color: #45d6ad;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.highlight {
+  color: #45d6ad;
+}
+
+.card {
+  background: #142235;
+  border: 1px solid #2b4058;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 18px 0;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 8px 0 16px;
+}
+
+.muted {
+  color: #a9b8c8;
+  line-height: 1.5;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice,
+button,
+select,
+input {
+  font: inherit;
+}
+
+.choice {
+  background: #1b3048;
+  color: white;
+  border: 1px solid #45617e;
+  padding: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.choice:hover {
+  border-color: #45d6ad;
+}
+
+.field {
+  margin: 15px 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.field select,
+.field input {
+  width: 100%;
+  padding: 13px;
+  background: #0d1928;
+  color: white;
+  border: 1px solid #45617e;
+  border-radius: 10px;
+}
+
+.primary {
+  background: #45d6ad;
+  color: #06241c;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.primary:hover {
+  opacity: 0.92;
+}
+
+.hidden {
+  display: none;
+}
+
+.stat {
+  background: #0d1a29;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 9px 0;
+  border: 1px solid #2b4058;
+}
+
+.stat small {
+  display: block;
+  color: #a9b8c8;
+  margin-bottom: 5px;
+}
+
+.record {
+  font-size: 30px;
+  color: #45d6ad;
+  font-weight: bold;
+}
+
+.tips {
+  line-height: 1.8;
+  padding-left: 22px;
+}
+
+.warning {
+  background: #392f1b;
+  border: 1px solid #6d5729;
+  border-radius: 10px;
+  padding: 13px;
+  color: #f4dfb2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.restart {
+  background: transparent;
+  color: #c8d5e3;
+  border: 1px solid #60758a;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.restart:hover {
+  border-color: #a9b8c8;
+}
+
+footer {
+  text-align: center;
+  color: #718398;
+  font-size: 12px;
+  margin: 25px 0;
+}
