@@ -41,7 +41,7 @@ eventSelect.addEventListener("change", () => {
       "50m Freestyle", "100m Freestyle", "200m Freestyle", "400m Freestyle",
       "800m Freestyle", "1500m Freestyle", "Backstroke", "Breaststroke",
       "Butterfly", "Individual Medley"
-    ].map(x => <option>${x}</option>).join("");
+    ].map(x => '<option>${x}</option>').join("");
   }
 
   if (v === "Hurdles") {
@@ -50,7 +50,7 @@ eventSelect.addEventListener("change", () => {
       "110m Hurdles (men)",
       "100m Hurdles (women)",
       "400m Hurdles"
-    ].map(x => <option>${x}</option>).join("");
+    ].map(x => '<option>${x}</option>').join("");
   }
 });
 
