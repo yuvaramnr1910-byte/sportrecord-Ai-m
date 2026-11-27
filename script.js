@@ -74,10 +74,10 @@ function showRecord() {
     const r = data[gender];
     recordOutput.innerHTML = `
       <h2>${eventName}</h2>
-      <div class="stat"><small>${gender === "men" ? "MEN'S" : "WOMEN'S"} WORLD RECORD</small><div class="record">${r}</div></div>
-      <div class="stat"><small>RECORD HOLDER</small><b>${r}</b></div>
-      <div class="stat"><small>COUNTRY</small><b>${r}</b></div>
-      <div class="stat"><small>YEAR</small><b>${r}</b></div>
+      <div class="stat"><small>${gender === "men" ? "MEN'S" : "WOMEN'S"} WORLD RECORD</small><div class="record">${r[0]}</div></div>
+      <div class="stat"><small>RECORD HOLDER</small><b>${r[1]}</b></div>
+      <div class="stat"><small>COUNTRY</small><b>${r[2]}</b></div>
+      <div class="stat"><small>YEAR</small><b>${r[3]}</b></div>
     `;
   }
 
