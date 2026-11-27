@@ -27,7 +27,7 @@ function chooseGender(g) {
 }
 
 const eventSelect = document.getElementById("event");
-eventSelect.addEventListener("change", () => {
+eventSelect.addEventListener("change", function() {
   const v = eventSelect.value;
   const wrap = document.getElementById("subWrap");
   const sub = document.getElementById("subEvent");
@@ -37,20 +37,14 @@ eventSelect.addEventListener("change", () => {
 
   if (v === "Swimming") {
     wrap.classList.remove("hidden");
-    sub.innerHTML = [
-      "50m Freestyle", "100m Freestyle", "200m Freestyle", "400m Freestyle",
-      "800m Freestyle", "1500m Freestyle", "Backstroke", "Breaststroke",
-      "Butterfly", "Individual Medley"
-    ].map(x => '<option>${x}</option>').join("");
+    const swimList = ["50m Freestyle", "100m Freestyle", "200m Freestyle", "400m Freestyle", "800m Freestyle", "1500m Freestyle", "Backstroke", "Breaststroke", "Butterfly", "Individual Medley"];
+    sub.innerHTML = swimList.map(function(x) { return "<option>" + x + "</option>"; }).join("");
   }
 
   if (v === "Hurdles") {
     wrap.classList.remove("hidden");
-    sub.innerHTML = [
-      "110m Hurdles (men)",
-      "100m Hurdles (women)",
-      "400m Hurdles"
-    ].map(x => '<option>${x}</option>').join("");
+    const hurdleList = ["110m Hurdles (men)", "100m Hurdles (women)", "400m Hurdles"];
+    sub.innerHTML = hurdleList.map(function(x) { return "<option>" + x + "</option>"; }).join("");
   }
 });
 
@@ -66,19 +60,16 @@ function showRecord() {
   const recordOutput = document.getElementById("recordOutput");
 
   if (eventName === "Swimming") {
-    recordOutput.innerHTML = `
-      <h2>${sub}</h2>
-      <p class="warning">Swimming record details have not been added to this version. The correct record depends on stroke, distance and 25m or 50m pool. No record holder or time is guessed.</p>
-    `;
+    recordOutput.innerHTML = "<h2>" + sub + "</h2><p class='warning'>Swimming record details have not been added to this version. The correct record depends on stroke, distance and 25m or 50m pool. No record holder or time is guessed.</p>";
   } else {
     const r = data[gender];
-    recordOutput.innerHTML = `
-      <h2>${eventName}</h2>
-      <div class="stat"><small>${gender === "men" ? "MEN'S" : "WOMEN'S"} WORLD RECORD</small><div class="record">${r[0]}</div></div>
-      <div class="stat"><small>RECORD HOLDER</small><b>${r[1]}</b></div>
-      <div class="stat"><small>COUNTRY</small><b>${r[2]}</b></div>
-      <div class="stat"><small>YEAR</small><b>${r[3]}</b></div>
-    `;
+    const title = gender === "men" ? "MEN'S" : "WOMEN'S";
+    recordOutput.innerHTML =
+      "<h2>" + eventName + "</h2>" +
+      "<div class='stat'><small>" + title + " WORLD RECORD</small><div class='record'>" + r[0] + "</div></div>" +
+      "<div class='stat'><small>RECORD HOLDER</small><b>" + r[1] + "</b></div>" +
+      "<div class='stat'><small>COUNTRY</small><b>" + r[2] + "</b></div>" +
+      "<div class='stat'><small>YEAR</small><b>" + r[3] + "</b></div>";
   }
 
   document.getElementById("eventStep").classList.add("hidden");
@@ -87,7 +78,7 @@ function showRecord() {
 
 function showTraining() {
   const current = document.getElementById("current").value.trim();
-  const isDistance = records[eventName]?.unit === "distance";
+  const isDistance = records[eventName] && records[eventName].unit === "distance";
 
   const tips = isDistance ? [
     "Practise the correct event technique with a qualified coach.",
@@ -103,12 +94,14 @@ function showTraining() {
     "Warm up, cool down, sleep well and schedule recovery days."
   ];
 
-  document.getElementById("trainingOutput").innerHTML = `
-    <h2>Your improvement plan</h2>
-    ${current ? <div class="stat"><small>YOUR CURRENT RESULT</small><b>${current}</b></div> : ""}
-    <ol class="tips">${tips.map(t => <li>${t}</li>).join("")}</ol>
-    <div class="warning"><b>Important:</b> A world record is an elite benchmark, not an immediate personal target. First aim to improve your own result safely in small steps. Training should match your age, fitness and experience. Do not train through pain.</div>
-  `;
+  const currentHtml = current ? "<div class='stat'><small>YOUR CURRENT RESULT</small><b>" + current + "</b></div>" : "";
+  const listHtml = tips.map(function(t) { return "<li>" + t + "</li>"; }).join("");
+
+  document.getElementById("trainingOutput").innerHTML =
+    "<h2>Your improvement plan</h2>" +
+    currentHtml +
+    "<ol class='tips'>" + listHtml + "</ol>" +
+    "<div class='warning'><b>Important:</b> A world record is an elite benchmark, not an immediate personal target. First aim to improve your own result safely in small steps. Training should match your age, fitness and experience. Do not train through pain.</div>";
 }
 
 function restart() {
